@@ -1,0 +1,28 @@
+<!-- menu: hamburger ze spisem treści + pamięć ostatniej sekcji -->
+<style>
+#hb{position:fixed;top:10px;right:10px;z-index:50;width:46px;height:46px;border-radius:12px;border:0;background:#1f4e3d;color:#fff;font-size:24px;box-shadow:0 2px 8px #0003}
+#hbm{position:fixed;top:62px;right:10px;z-index:50;width:min(86vw,340px);max-height:75vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 8px 30px #0004;padding:8px 6px;display:none}
+#hbm.on{display:block}#hbm a{display:block;padding:11px 12px;border-radius:8px;color:#1c2b22;text-decoration:none;font-size:16px}
+#hbm a.akt{background:#eef5f0;font-weight:600}#hbm a:active{background:#e3efe7}
+#wroc{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:49;background:#1f4e3d;color:#fff;border:0;border-radius:22px;padding:11px 18px;font-size:15px;box-shadow:0 4px 14px #0004;display:none}
+</style>
+<button id="hb" aria-label="Spis treści">☰</button><nav id="hbm"></nav><button id="wroc"></button>
+<script>
+(function(){
+ var secs=[].slice.call(document.querySelectorAll('section[id]'));
+ var m=document.getElementById('hbm'),hb=document.getElementById('hb'),w=document.getElementById('wroc');
+ secs.forEach(function(s){var h=s.querySelector('h2');if(!h)return;var a=document.createElement('a');a.href='#'+s.id;a.textContent=h.textContent;a.dataset.id=s.id;a.onclick=function(){m.classList.remove('on')};m.appendChild(a)});
+ hb.onclick=function(e){e.stopPropagation();m.classList.toggle('on')};
+ document.addEventListener('click',function(e){if(!m.contains(e.target))m.classList.remove('on')});
+ var K='gw-nauka-ostatnia',t;
+ function zapisz(){var y=window.scrollY,best=null;secs.forEach(function(s){if(s.offsetTop-80<=y)best=s});
+  if(best){try{localStorage.setItem(K,JSON.stringify({id:best.id,y:y}))}catch(e){}
+   [].forEach.call(m.querySelectorAll('a'),function(a){a.classList.toggle('akt',a.dataset.id===best.id)})}}
+ window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(zapisz,300)},{passive:true});
+ try{var o=JSON.parse(localStorage.getItem(K)||'null');
+  if(o&&!location.hash&&o.y>200){var s=document.getElementById(o.id),h=s&&s.querySelector('h2');
+   w.textContent='↩ Wróć do: '+(h?h.textContent:'ostatniego miejsca');w.style.display='block';
+   w.onclick=function(){window.scrollTo({top:o.y,behavior:'smooth'});w.style.display='none'};
+   setTimeout(function(){w.style.display='none'},12000)}}catch(e){}
+})();
+</script>

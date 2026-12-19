@@ -34,6 +34,9 @@ def main():
     html = re.sub(r'<style>.*?</style>', lambda m: "<style>" + CSS + "</style>", html, count=1, flags=re.S)
     html = html.replace("<p>Tematy, zadania, rysunki, wykład i YouTube w jednym miejscu</p>",
                         "<p>Podręcznik przed kolokwium: problem → teoria → przykład krok po kroku → błędy → zadanie → wideo</p>")
+    menu = open(os.path.join(ROOT, "gen", "menu.html")).read()
+    if "id=\"hb\"" not in html:
+        html = html.replace("</body>", menu + "</body>")
     open(os.path.join(ROOT, "index.html"), "w").write(html)
     print("index.html:", len(html), "B")
 
