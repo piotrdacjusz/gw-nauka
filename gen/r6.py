@@ -31,9 +31,8 @@ def main():
     nm, q1, t2 = best; q2 = lerp(L1, L2, t2)
     widoczny2 = "l" if q2[1] > q1[1] else nm
     kontrola(f"r6: π₂ konkurencyjne 1 (na {nm}) i 2 (na l): y1={q1[1]:.1f}, y2={q2[1]:.1f} → z przodu widać: {widoczny2}")
-    r.pkt(q1, "1", krok=1, rola="kons", rz="pb", ob=(-26, 2), op=(-4, -10))
+    r.pkt(q1, "1", krok=1, rola="kons", rz="pb", ob=(-30, 18), op=(-4, -10))
     r.pkt(q2, "2", krok=1, rola="kons", rz="pb", ob=(-4, -12), op=(-4, 24))
-    r.nap3("b", q1, (-10, 34), "1″ ≡ 2″", krok=1, rola="kons", rozm=14, do=1)
     r.odn(q1, 1); r.odn(q2, 1)
     # krok 2: widoczność na π₂ z liczenia + zmiana w P″
     zas = lambda w, q: tri.zaslania(w, q)

@@ -169,8 +169,8 @@ class Rys:
             kol = s.kolor(e, k)
             if e["t"] == "odn":
                 a, b = s.b(e["q"]), s.p(e["q"])
-                c = AK if e["krok"] == k else ODN
-                out.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{c}" stroke-width="{1.0 if e["krok"]==k else 0.7}" stroke-dasharray="{"" if e["krok"]==k else ""}"/>')
+                c = AK if (e["krok"] == k and e["rola"] != "dane") else ODN
+                out.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{c}" stroke-width="{1.0 if c == AK else 0.7}" stroke-dasharray="{"" if e["krok"]==k else ""}"/>')
             elif e["t"] == "odc":
                 s._odc(out, e, k)
             elif e["t"] == "pkt":
