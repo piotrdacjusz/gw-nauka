@@ -98,7 +98,7 @@ def rysuj(gr, os_, num, lacz):
         r.pkt(q, str(i+1), krok=k1 + 1 if k1 == 1 else 3, rola="kons", rz="b", ob=ob, r=2.4)
     U, V_ = D, A
     r.odc(D, A, krok=1, rola="kons", rz="p", do=1, gr=4)
-    r.nap3("p", lerp(D, A, 0.5), (8, 4), "ściana AD = kreska", krok=1, rola="kons", do=1, rozm=14)
+    r.nap3("p", A, (-70, 40), "ściana AD = kreska", krok=1, rola="kons", do=1, rozm=14)
     r.odc(C, D, krok=3, rola="kons", rz="p", do=3, gr=4)
     # krok 4: łączenie
     for i, j in lacz:
