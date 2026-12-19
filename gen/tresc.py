@@ -25,7 +25,7 @@ def wideo(drive=None, yt=None, tyt_d="", tyt_y=""):
     h.append("</ul>")
     return "".join(h)
 
-LEG = '<p class="leg">Jak czytać rysunki: <b style="color:#8c8c8c">szare</b> = dane i wszystko z wcześniejszych kroków, <b style="color:#1e8a4c">zielone</b> = to, co dochodzi w tym kroku. Ostatni rysunek = gotowe rozwiązanie. Ciągła = widoczna, przerywana = niewidoczna, cienka pionowa = odnosząca.</p>'
+LEG = ''
 
 ROZDZIALY = {
 "r3": dict(
@@ -33,7 +33,7 @@ ROZDZIALY = {
  problem="Dane są rzuty prostej <i>l</i> i wielokąta (trójkąta, czworokąta ABCD). Trzeba wyznaczyć punkt przebicia <b>P</b>, czyli punkt wspólny prostej i figury, albo wykazać, że go nie ma. Na koniec zaznaczasz widoczność prostej.",
  teoria="<p>Na rysunku l″ i l′ przecinają boki figury, ale to pozór: w przestrzeni prosta i bok zwykle się mijają. Uczciwe przecięcie dostaniesz dopiero w jednej płaszczyźnie. Dlatego przez <i>l</i> prowadzisz <b>płaszczyznę pionowo rzutującą α</b> (prostopadłą do π₂). Na π₂ jest ona kreską, która pokrywa się z l″, więc piszesz α″ = l″. Płaszczyzna α tnie figurę wzdłuż prostej <i>m</i>; <i>m</i> i <i>l</i> leżą w α, więc mają punkt wspólny: to szukany P.</p>",
  zapamietaj="<ol><li>α″ = l″</li><li>α″ ∩ boki → 1″, 2″</li><li>odnoszące w dół na te same boki → 1′, 2′; m′ = 1′2′</li><li>P′ = m′ ∩ l′, odnoszącą w górę → P″ na l″</li><li>P′ poza figurą ⇒ <b>brak przebicia — napisz to na arkuszu</b></li></ol>",
- przyklad="Zadanie 1 z kolokwium (W1, zad. 1), współrzędne odczytane z arkusza i policzone. " + LEG,
+ przyklad="Zadanie 1 z kolokwium (W1, zad. 1), współrzędne odczytane z arkusza i policzone.",
  kroki=[
   ("r3-k0.svg", "<b>Dane.</b> Prosta l i czworokąt ABCD w dwóch rzutach. Nic jeszcze nie konstruujemy."),
   ("r3-k1.svg", "<b>Krok 1.</b> Przez prostą l prowadzimy płaszczyznę pionowo rzutującą α. Na π₂ widać ją jako kreskę pokrywającą się z l″, więc tylko ją opisujemy: α″ = l″."),
@@ -55,7 +55,7 @@ ROZDZIALY = {
  problem="Prosta <i>l</i> przebija trójkąt ABC w punkcie P (wyznaczonym metodą z rozdziału 3). Trzeba ustalić, które części prostej są widoczne, a które zasłania trójkąt — osobno na π₂ i na π₁. Za złą widoczność traci się ok. pół punktu, za brak — do punktu.",
  teoria="<p>Gdy dwa elementy nachodzą na siebie na jednym rzucie, rozstrzygasz to <b>punktami konkurencyjnymi</b>: to dwa punkty (jeden na boku, drugi na prostej), które na tym rzucie się pokrywają, a różnią się na drugim. Patrzysz na drugi rzut:</p><ul><li><b>π₂ (z przodu):</b> widać ten punkt, którego prim jest <b>dalej od osi</b> (bliżej nas).</li><li><b>π₁ (z góry):</b> widać ten punkt, którego bis jest <b>wyżej</b>.</li></ul><p>Widoczność prostej zmienia się tylko w punkcie przebicia P i na brzegu figury, więc jedno sprawdzenie na każdym rzucie wystarczy.</p>",
  zapamietaj="<b>Wyżej widać z góry, bliżej widać z przodu.</b> Wysokość czytasz z bisa, głębokość z prima — zawsze z <i>drugiego</i> rzutu.",
- przyklad="Prosta l i trójkąt ABC, punkt przebicia P już wyznaczony. " + LEG,
+ przyklad="Prosta l i trójkąt ABC, punkt przebicia P już wyznaczony.",
  kroki=[
   ("r6-k0.svg", "<b>Dane.</b> Trójkąt ABC, prosta l i punkt przebicia P (z rozdziału 3). Na razie l jest narysowana ciągłą — jeszcze nie wiemy, co jest zasłonięte."),
   ("r6-k1.svg", "<b>Krok 1. Punkty konkurencyjne na π₂.</b> Tam, gdzie l″ przecina bok A″B″, leżą dwa punkty: 1 na boku AB i 2 na prostej l; z przodu się pokrywają (1″ ≡ 2″). Odnosimy w dół: 2′ jest niżej niż 1′, czyli prosta jest bliżej nas niż bok."),
@@ -75,7 +75,7 @@ ROZDZIALY = {
  problem="Ostrosłup KLMW przenika graniastosłup prosty o podstawie ABCD stojący na rzutni poziomej π₁. Trzeba wyznaczyć <b>linię przenikania</b> — łamaną, wzdłuż której ściany jednej bryły wchodzą w drugą — i zaznaczyć widoczność. Ten typ zadania dostanie każdy.",
  teoria="<p>Ściany boczne graniastosłupa stojącego na π₁ są pionowe, więc z góry są <b>kreskami</b> — bokami podstawy A′B′C′D′. Punkt, w którym krawędź ostrosłupa wchodzi w ścianę, widzisz od razu na π₁: to przecięcie krawędzi z bokiem podstawy. Odnosisz go w górę na tę samą krawędź na π₂ i sprawdzasz, czy wypadł między podstawami (0 &lt; z &lt; H). Żadnych płaszczyzn pomocniczych.</p><p><b>Wyjątek:</b> pionowa krawędź graniastosłupa jest z góry punktem. Jeśli ten punkt leży w rzucie ostrosłupa, krawędź przebija jego ścianę — wtedy prowadzisz w tej ścianie prostą pomocniczą przez wierzchołek i ten punkt (jak 21.11).</p>",
  zapamietaj="<ol><li>Na π₁: krawędzie ostrosłupa × boki podstawy → punkty 1′, 2′, …</li><li>Odnoszące w górę na te same krawędzie → 1″, 2″, …; kontrola 0 &lt; z &lt; H</li><li>Sprawdź krawędzie pionowe A, B, C, D (wyjątek)</li><li>Łącz dwa punkty <b>tylko</b>, gdy leżą na tej samej ścianie graniastosłupa <b>i</b> tej samej ścianie ostrosłupa</li><li>Widoczność: ściana z tyłu ⇒ jej odcinki przerywane</li></ol>",
- przyklad="Przykład analogiczny do W1 zad. 2 z kolokwium (inne liczby, ten sam układ). " + LEG,
+ przyklad="Przykład analogiczny do W1 zad. 2 z kolokwium (inne liczby, ten sam układ).",
  kroki=[
   ("r7-k0.svg", "<b>Dane.</b> Ostrosłup KLMW (podstawa KLM, wierzchołek W) i graniastosłup o podstawie ABCD i wysokości H stojący na π₁. Na π₂ graniastosłup to prostokąt z pionowymi krawędziami nad A″, B″, C″, D″."),
   ("r7-k1.svg", "<b>Krok 1.</b> Na π₁ ściana AD jest kreską A′D′. Krawędzie boczne K′W′, L′W′, M′W′ przecinają ją w punktach 1′, 2′, 3′ — tu wchodzą w graniastosłup."),
@@ -121,7 +121,7 @@ ROZDZIALY.update({
  problem="Dana jest prosta l i ostrosłup (albo graniastosłup). Trzeba wyznaczyć punkty przebicia: <b>P</b> (wejście) i <b>Q</b> (wyjście), a potem widoczność.",
  teoria="<p>To ten sam przepis co w rozdziale 3, tylko płaszczyzna α = l″ tnie bryłę wzdłuż wielokąta — <b>przekroju</b>. Przekrój i prosta l leżą w jednej płaszczyźnie α, więc tam, gdzie l′ wchodzi do przekroju, jest P′, a gdzie wychodzi — Q′.</p><p>Prosta przebija bryłę wypukłą najwyżej w dwóch punktach. Może też jej nie przebić, dotknąć wierzchołka albo leżeć w ścianie.</p>",
  zapamietaj="<ol><li>α″ = l″</li><li>α″ ∩ krawędzie boczne → 1″, 2″, 3″ (…4″)</li><li>odnoszące na te same krawędzie → przekrój 1′2′3′</li><li>l′ ∩ przekrój → P′, Q′ → P″, Q″ na l″</li><li>odcinek PQ jest w środku bryły: <b>przerywany</b> na obu rzutach</li></ol>",
- przyklad="Prosta l i ostrosłup trójkątny ABCW stojący na π₁. " + LEG,
+ przyklad="Prosta l i ostrosłup trójkątny ABCW stojący na π₁.",
  kroki=[
   ("r4-k0.svg", "<b>Dane.</b> Ostrosłup ABCW (podstawa ABC na π₁, wierzchołek W) i prosta l."),
   ("r4-k1.svg", "<b>Krok 1.</b> Przez l prowadzimy płaszczyznę pionowo rzutującą: α″ = l″."),
@@ -140,7 +140,7 @@ ROZDZIALY.update({
  problem="Dane są dwa trójkąty ABC i KLM. Trzeba wyznaczyć ich krawędź przenikania — odcinek wspólny obu trójkątów — i widoczność. Prowadząca nazwała ten temat najtrudniejszym.",
  teoria="<p>Przecięcie dwóch płaszczyzn to prosta, a prostą wyznaczają dwa punkty. Każda płaszczyzna pomocnicza daje jeden punkt, więc potrzebujesz <b>dwóch</b> płaszczyzn: przez dwa boki <b>jednego</b> trójkąta. Każdy bok traktujesz jak prostą z rozdziału 3 i szukasz jego przebicia z drugim trójkątem.</p>",
  zapamietaj="Bez m nie ma P, bez n nie ma Q, bez P i Q nie ma k ani R. Płaszczyzny i proste m, n zostają na rysunku. Odpowiedzią jest tylko odcinek k wspólny dla <b>obu</b> trójkątów.",
- przyklad="Zadanie z zajęć 7.11. " + LEG,
+ przyklad="Zadanie z zajęć 7.11.",
  kroki=[
   ("r5-k0.svg", "<b>Dane.</b> Trójkąty ABC i KLM w dwóch rzutach."),
   ("r5-k1.svg", "<b>Krok 1.</b> Przez bok KL płaszczyzna pionowo rzutująca α″ = K″L″. Tnie boki A″B″ i A″C″ w punktach 1″ i 2″."),
