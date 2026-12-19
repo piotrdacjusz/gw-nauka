@@ -25,7 +25,7 @@ def wideo(drive=None, yt=None, tyt_d="", tyt_y=""):
     h.append("</ul>")
     return "".join(h)
 
-LEG = '<p class="leg">Legenda rysunków: <b>czarne</b> = dane, <b style="color:#1f4e3d">zielone</b> = to, co robimy w tym kroku, <b style="color:#999">szare</b> = kroki wcześniejsze, <b style="color:#c0392b">czerwone</b> = wynik. Ciągła = widoczna, przerywana = niewidoczna, cienka pionowa = odnosząca.</p>'
+LEG = '<p class="leg">Jak czytać rysunki: <b style="color:#8c8c8c">szare</b> = dane i wszystko z wcześniejszych kroków, <b style="color:#1e8a4c">zielone</b> = to, co dochodzi w tym kroku. Ostatni rysunek = gotowe rozwiązanie. Ciągła = widoczna, przerywana = niewidoczna, cienka pionowa = odnosząca.</p>'
 
 ROZDZIALY = {
 "r3": dict(

@@ -1,4 +1,4 @@
 r5: α″=K″L″ tnie ['AB', 'CA'], β″=L″M″ tnie ['CA', 'BC']
-r5: P na płaszczyźnie ABC: odl=-0.0000; Q: odl=0.0000; P na KL t=0.423, Q na LM t=0.754 (w [0,1] → na boku)
+r5: P na płaszczyźnie ABC: odl=0.0000; Q: odl=0.0000; P na KL t=0.423, Q na LM t=0.754 (w [0,1] → na boku)
 r5: k w ABC t∈[-0.356,0.789], w KLM t∈[-0.000,1.000] → wspólny odcinek t∈[-0.000,0.789] (P: t=0, Q: t=1)
 r5: koniec R leży na BC: True, odpowiedź = odcinek PR

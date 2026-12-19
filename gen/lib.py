@@ -8,10 +8,12 @@ OUT = os.path.join(ROOT, "rys")
 os.makedirs(OUT, exist_ok=True)
 KONTROLA = []
 
-CZ = "#111"          # dane
-SZ = "#b4b4b4"       # poprzednie kroki
-AK = "#1f4e3d"       # bieżący krok
-WY = "#c0392b"       # wynik
+CZ = "#111"          # oś, rozwiązanie końcowe
+DS = "#9a9a9a"       # dane zadania (szare, cienkie)
+SZ = "#8c8c8c"       # wcześniejsze kroki (szare, trochę grubsze)
+AK = "#1e8a4c"       # bieżący krok (zielony)
+WY = "#111"          # wynik na rysunku końcowym
+KONIEC = 99
 ODN = "#a8a8a8"
 FONT = 16
 W = 360
@@ -123,8 +125,9 @@ class Rys:
         s.el.append(dict(t="raw", fn=fn, krok=krok, do=do, rola=rola))
 
     def kolor(s, e, k):
-        if e["rola"] == "dane": return CZ
-        if e["rola"] == "wynik": return WY
+        if k == KONIEC:   # rozwiązanie: dane i wynik czarne, konstrukcja cienka szara
+            return CZ if e["rola"] in ("dane", "wynik") else DS
+        if e["rola"] == "dane": return DS
         return AK if e["krok"] == k else SZ
 
     def _line(s, out, a, b, kol, gr, przer):
@@ -134,8 +137,10 @@ class Rys:
     def _odc(s, out, e, k):
         kol = s.kolor(e, k)
         biez = e["krok"] == k
-        gr = e["gr"] or (2.4 if e["rola"] in ("dane", "wynik") else (2.2 if biez else 1.3))
-        if e["rola"] == "wynik": gr = e["gr"] or 3.0
+        if k == KONIEC:
+            gr = e["gr"] or {"dane": 1.8, "wynik": 3.0}.get(e["rola"], 1.0)
+        elif e["rola"] == "dane": gr = 1.4
+        else: gr = e["gr"] or (2.6 if biez else 2.0)
         for w in e["rz"]:
             f = s.f(w)
             if e["zasl"] is None and e["pomin"] is None:
@@ -168,7 +173,7 @@ class Rys:
         def waga(e):
             base = {"odn": 0, "odc": 1, "raw": 2, "pkt": 3, "nap": 4}[e["t"]]
             kol = s.kolor(e, k)
-            return (base, {SZ: 0, CZ: 1, AK: 2, WY: 3}.get(kol, 1))
+            return (base, {DS: 0, SZ: 1, CZ: 2, AK: 3}.get(kol, 1))
         for e in sorted(akt, key=waga):
             kol = s.kolor(e, k)
             if e["t"] == "odn":
@@ -180,7 +185,7 @@ class Rys:
             elif e["t"] == "raw":
                 out.append(e["fn"](s, kol))
             elif e["t"] == "pkt":
-                bold = ' font-weight="bold"' if (e["krok"] == k and e["rola"] != "dane") or e["rola"] == "wynik" else ''
+                bold = ' font-weight="bold"' if (e["krok"] == k and e["rola"] != "dane") or (k == KONIEC and e["rola"] == "wynik") else ''
                 for w in e["rz"]:
                     q = s.f(w)(e["q"]); o = e["ob"] if w == "b" else e["op"]
                     sym = "″" if w == "b" else "′"
