@@ -1,0 +1,2 @@
+r8: |AB| = 191.050, |A1B| = 191.050, |A′B′| = 162.788 = |A1′B′|; A1″ na wysokości A″: True
+r8: trójkąt różnicowy: sqrt(|A′B′|² + Δz²) = 191.050

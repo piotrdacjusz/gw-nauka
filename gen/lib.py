@@ -118,6 +118,10 @@ class Rys:
         x, y = s.f(w)(q)
         s.nap((x + d[0], y + d[1]), txt, krok, rola, do, anchor, rozm, bold)
 
+    def raw(s, fn, krok=0, rola="kons", do=None):
+        """fn(rys, kolor) -> str svg"""
+        s.el.append(dict(t="raw", fn=fn, krok=krok, do=do, rola=rola))
+
     def kolor(s, e, k):
         if e["rola"] == "dane": return CZ
         if e["rola"] == "wynik": return WY
@@ -162,7 +166,7 @@ class Rys:
         akt = [e for e in s.el if e["krok"] <= k and (e["do"] is None or k <= e["do"])]
         # kolejność: odnoszące, linie (szare, czarne, akcent, wynik), punkty, napisy
         def waga(e):
-            base = {"odn": 0, "odc": 1, "pkt": 3, "nap": 4}[e["t"]]
+            base = {"odn": 0, "odc": 1, "raw": 2, "pkt": 3, "nap": 4}[e["t"]]
             kol = s.kolor(e, k)
             return (base, {SZ: 0, CZ: 1, AK: 2, WY: 3}.get(kol, 1))
         for e in sorted(akt, key=waga):
@@ -173,13 +177,15 @@ class Rys:
                 out.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{c}" stroke-width="{1.0 if c == AK else 0.7}" stroke-dasharray="{"" if e["krok"]==k else ""}"/>')
             elif e["t"] == "odc":
                 s._odc(out, e, k)
+            elif e["t"] == "raw":
+                out.append(e["fn"](s, kol))
             elif e["t"] == "pkt":
                 bold = ' font-weight="bold"' if (e["krok"] == k and e["rola"] != "dane") or e["rola"] == "wynik" else ''
                 for w in e["rz"]:
                     q = s.f(w)(e["q"]); o = e["ob"] if w == "b" else e["op"]
                     sym = "″" if w == "b" else "′"
                     out.append(f'<circle cx="{q[0]:.1f}" cy="{q[1]:.1f}" r="{e["r"]}" fill="{kol}"/>')
-                    out.append(f'<text x="{q[0]+o[0]:.1f}" y="{q[1]+o[1]:.1f}" font-size="{FONT}" fill="{kol}"{bold} paint-order="stroke" stroke="#fff" stroke-width="3">{e["nap"]}{sym}</text>')
+                    out.append(f'<text x="{q[0]+o[0]:.1f}" y="{q[1]+o[1]:.1f}" font-size="{FONT}" fill="{kol}"{bold} paint-order="stroke" stroke="#fff" stroke-width="3">{etyk(e["nap"], sym)}</text>')
             elif e["t"] == "nap":
                 fw = ' font-weight="bold"' if e["bold"] or e["krok"] == k and e["rola"] != "dane" else ''
                 out.append(f'<text x="{e["xy"][0]:.1f}" y="{e["xy"][1]:.1f}" font-size="{e["rozm"]}" fill="{kol}" text-anchor="{e["anchor"]}"{fw} paint-order="stroke" stroke="#fff" stroke-width="3">{e["txt"]}</text>')
@@ -187,6 +193,12 @@ class Rys:
                + "".join(out) + "</svg>")
         open(os.path.join(OUT, nazwa), "w").write(svg)
         return nazwa
+
+
+def etyk(nap, sym):
+    if "₁" in nap:
+        return nap.replace("₁", "") + f'<tspan font-size="12" dy="4">1</tspan><tspan dy="-4">{sym}</tspan>'
+    return nap + sym
 
 
 def kontrola(txt):

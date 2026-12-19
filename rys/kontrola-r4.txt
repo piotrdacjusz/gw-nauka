@@ -1,0 +1,2 @@
+r4: P z przekroju vs na l: odchyłka 0.0000; na powierzchni bryły: min |odl. od ściany| = 0.0000
+r4: Q z przekroju vs na l: odchyłka 0.0000; na powierzchni bryły: min |odl. od ściany| = 0.0000
