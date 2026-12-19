@@ -1,0 +1,9 @@
+r7: krawędź KW × ściana CD: z=85.8 (w zakresie 0..H)
+r7: krawędź KW × ściana DA: z=95.1 (w zakresie 0..H)
+r7: krawędź LW × ściana CD: z=50.7 (w zakresie 0..H)
+r7: krawędź LW × ściana DA: z=41.8 (w zakresie 0..H)
+r7: krawędź MW × ściana CD: z=64.4 (w zakresie 0..H)
+r7: krawędź MW × ściana DA: z=50.8 (w zakresie 0..H)
+r7: ściany graniastosłupa z punktami: ['CD', 'DA']; punktów: 6
+r7: ściana wejścia (dalej od W): DA
+r7: odcinki przenikania: [(1, 2), (1, 3), (2, 3), (4, 5), (4, 6), (5, 6)]

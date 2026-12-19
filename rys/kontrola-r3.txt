@@ -1,0 +1,4 @@
+r3: α″=l″ tnie boki ['AD', 'DC']; 1=(119.2, 83.3, 122.2) 2=(215.0, 108.0, 149.0)
+r3: m′∩l′: t na 1-2 = -1.033 (poza [0,1] → poza wielokątem), P′=(20.2, 57.8); P′ w czworokącie A′B′C′D′: False; P′ z konstrukcji == P′ na l: True
+r3: π₂ konkurencyjne 1 i 3: y(1)=83.3 y(3)=65.6 → bliżej (widoczny): AD
+r3: π₁ konkurencyjne 4 (AD) i 5 (l): z(4)=102.1 z(5)=116.8 → wyżej (widoczny): l; kontrola na B′C′: z(BC)=96.3 z(l)=153.6 → l
