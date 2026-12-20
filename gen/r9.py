@@ -41,7 +41,8 @@ def dlugosc(A, B, nazwa, sk, x0, ay, h, lab=None, kroki=True, sufiks=""):
     kontrola(f"{nazwa}: |AB| 3D = {L:.2f} mm; |A₁′B′| = {L1:.2f} mm; |A″B″| = {rb:.2f}; "
              f"trójkąt różnicowy √(|A″B″|² + Δy²) = {math.hypot(rb, A[1]-B[1]):.2f}; Δy = {abs(A[1]-B[1]):.2f}, Δz = {abs(A[2]-B[2]):.2f}")
     assert abs(L - L1) < 1e-9
-    r.odc(A, B)
+    r.odc(A, B, rz="b"); r.odc(A, B, rz="p", do=4)
+    r.odc(A, B, krok=KONIEC, rola="kons", rz="p", przer=True)     # na rozwiązaniu A′B′ cienko, żeby wynik A₁′B′ było widać
     r.pkt(A, "A", ob=lab.get("Ab", (-22, 4)), op=lab.get("Ap", (-22, 4)))
     r.pkt(B, "B", ob=lab.get("Bb", (6, -8)), op=lab.get("Bp", (8, 16)))
     r.odn(A, 0, rola="dane"); r.odn(B, 0, rola="dane")
@@ -62,17 +63,45 @@ def dlugosc(A, B, nazwa, sk, x0, ay, h, lab=None, kroki=True, sufiks=""):
     r.pkt(A1, "A₁", krok=3, rola="kons", rz="p", op=lab.get("A1p", (-10, 20)))
     # krok 4: prawdziwa długość na π₁
     r.odc(A1, B, krok=4, rola="wynik", rz="p", gr=4)
-    r.nap3("p", lerp(A1, B, 0.55), lab.get("wyn", (6, 26)), f"|AB| = {L:.1f} mm", krok=4, rola="wynik", bold=True)
+    r.nap3("p", lerp(A1, B, 0.55), lab.get("wyn", (6, 26)), f"|AB| = {L:.1f} mm".replace(".", ","), krok=4, rola="wynik", bold=True)
     if kroki:
         for k in range(5): r.render(k, f"{nazwa}-k{k}.svg")
     r.render(99, f"{nazwa}-calosc{sufiks}.svg")
+    if kroki: roznicowy(A, B, nazwa, sk, x0, ay, h, lab)
     return L
+
+
+def roznicowy(A, B, nazwa, sk, x0, ay, h, lab):
+    """drugi sposób: trójkąt różnicowy na π₂ — Δy odłożone prostopadle do A″B″ w B″"""
+    r = Rys(x0=x0, ay=ay, h=h, sk=sk)
+    dy = abs(A[1] - B[1])
+    d = (B[0] - A[0], B[2] - A[2]); n = math.hypot(*d)
+    B0 = (B[0] + d[1] / n * dy, B[1], B[2] - d[0] / n * dy)          # prostopadle w dół
+    L0 = math.hypot(n, dy)
+    kontrola(f"{nazwa}: trójkąt różnicowy: |A″B₀| = {math.dist(xz(A), xz(B0)):.2f} mm (|AB| = {math.dist(A, B):.2f}); kąt przy B″ = "
+             f"{math.degrees(math.acos(((A[0]-B[0])*(B0[0]-B[0]) + (A[2]-B[2])*(B0[2]-B[2])) / (n * dy))):.1f}°")
+    r.odc(A, B)
+    r.pkt(A, "A", ob=lab.get("Ab", (-22, 4)), op=(-24, 4)); r.pkt(B, "B", ob=(6, -8), op=(8, 16))
+    r.odn(A, 0, rola="dane"); r.odn(B, 0, rola="dane")
+    # krok 1: Δy na π₁ — różnica odległości od osi
+    H0 = (B[0], A[1], 0)
+    r.odc(A, H0, krok=1, rola="kons", rz="p", przer=True, gr=1.2)
+    r.odc(H0, B, krok=1, rola="kons", rz="p", gr=3.4)
+    r.nap3("p", lerp(H0, B, 0.5), (8, 4), "Δy", krok=1, rola="kons", rozm=18)
+    # krok 2: Δy prostopadle do A″B″ w B″, przeciwprostokątna = |AB|
+    r.odc(B, B0, krok=2, rola="kons", rz="b", gr=3.4)
+    r.nap3("b", lerp(B, B0, 0.5), (8, 4), "Δy", krok=2, rola="kons", rozm=18)
+    r.pkt(B0, "B₀", krok=2, rola="kons", rz="b", ob=(6, 16))
+    r.odc(A, B0, krok=3, rola="wynik", rz="b", gr=4)
+    r.nap3("b", lerp(A, B0, 0.4), (-60, 30), f"|AB| = |A″B₀″| = {L0:.1f} mm".replace(".", ","), krok=3, rola="wynik", bold=True)
+    for k in (1, 2, 3): r.render(k, f"{nazwa}-r{k}.svg")
+    r.render(99, f"{nazwa}-roznicowy.svg")
 
 
 def z3():
     t = T(3507, 1900)
     A, B = t(1900, 4613, 2679), t(3254, 5065, 2178)
-    return dlugosc(A, B, "r9-z3", sk=4.2, x0=70, ay=300, h=580, lab=dict(Ab=(-24, 6), Ap=(8, -8), A1p=(-14, 22), wyn=(-30, 44)))
+    return dlugosc(A, B, "r9-z3", sk=4.2, x0=70, ay=300, h=580, lab=dict(Ab=(-24, 6), Ap=(10, -10), A1p=(-16, 26), wyn=(-30, 44)))
 
 
 def z3_analog():

@@ -1,4 +1,5 @@
 r9-z3: |AB| 3D = 64.04 mm; |A₁′B′| = 64.04 mm; |A″B″| = 60.43; trójkąt różnicowy √(|A″B″|² + Δy²) = 64.04; Δy = 21.21, Δz = 19.13
+r9-z3: trójkąt różnicowy: |A″B₀| = 64.04 mm (|AB| = 64.04); kąt przy B″ = 90.0°
 r9-z3a: |AB| 3D = 62.29 mm; |A₁′B′| = 62.29 mm; |A″B″| = 56.60; trójkąt różnicowy √(|A″B″|² + Δy²) = 62.29; Δy = 26.00, Δz = 30.00
 r9-z4: A′B′C′ współliniowe? iloczyn wektorowy / (|AB′|·|AC′|) = 0.0005
 r9-z4: kąt obrotu ω = -29.2°; B₁′, C₁′ na poziomej przez A′: y = 17.512, 17.526 (A: 17.526)

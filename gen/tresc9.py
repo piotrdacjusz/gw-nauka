@@ -18,7 +18,11 @@ ZADANIA[3] = dict(
   ("r9-z3-k2.svg", "<b>Krok 2.</b> Na π₂ kręcisz A″ cyrklem wokół B″, aż A₁″B″ będzie równoległe do x₁₂. Wystarczy łuk. Kąta nie mierzysz, tylko go oznaczasz: ω."),
   ("r9-z3-k3.svg", "<b>Krok 3.</b> A obraca się w płaszczyźnie ε równoległej do π₂, więc jego głębokość się nie zmienia. A₁′ leży na prostej przez A′ równoległej do x₁₂ (ślad ε′), na odnoszącej z A₁″."),
   ("r9-z3-k4.svg", "<b>Krok 4.</b> A₁B jest teraz równoległy do π₁, więc A₁′B′ to prawdziwa długość."),
-  ("r9-z3-calosc.svg", "<b>Rozwiązanie.</b>"),
+  ("r9-z3-calosc.svg", "<b>Rozwiązanie.</b> Wynik to gruba kreska A₁′B′. Cienka przerywana pod nią to dane A′B′: kąt obrotu jest mały, więc obie prawie się pokrywają."),
+  ("r9-z3-r1.svg", "<b>Drugi sposób: trójkąt różnicowy, krok 1.</b> Przy małym kącie obrotu czytelniejszy. Na π₁ odczytujesz Δy, różnicę odległości A′ i B′ od osi (21,2 mm)."),
+  ("r9-z3-r2.svg", "<b>Krok 2.</b> Na π₂ w B″ stawiasz prostopadłą do A″B″ i odkładasz na niej Δy: punkt B₀."),
+  ("r9-z3-r3.svg", "<b>Krok 3.</b> A″B₀ to prawdziwa długość. Musi wyjść to samo co z obrotu."),
+  ("r9-z3-roznicowy.svg", "<b>Trójkąt różnicowy — rozwiązanie.</b>"),
  ],
  wynik="|AB| ≈ 64,0 mm (arkusz wydrukowany 1:1). Kontrola trójkątem różnicowym: √(60,4² + 21,2²) = 64,0, gdzie 21,2 mm to różnica głębokości A i B.",
  analog=dict(
