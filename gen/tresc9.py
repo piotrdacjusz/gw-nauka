@@ -1,0 +1,84 @@
+"""Rozdział 9: kolokwium 20.12, wariant 2 — treść. Liczby z kontrola-r9.txt."""
+
+TYTUL = "9. Kolokwium 20.12 — wariant 2"
+
+CSS = """
+h4{font-size:16px;margin:16px 0 6px;color:#1f4e3d}#r9 h3{margin-top:26px}
+.spr{background:#fff8e6;border-left:5px solid #d9a400;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:16px}"""
+
+ZADANIA = {}
+
+ZADANIA[3] = dict(
+ tytul="Zadanie 3. Długość odcinka AB",
+ arkusz="zad/k20-z3.png",
+ sprawdz="Z3: |AB| ≈ 64 mm, odczytane na π₁ z A₁′B′, a A₁″B″ ∥ x₁₂",
+ kroki=[
+  ("r9-z3-k0.svg", "<b>Dane.</b> Odcinek AB z arkusza. A″B″ ma 60,4 mm, A′B′ ma 61,1 mm i żadna z tych liczb nie jest długością AB, bo odcinek nie jest równoległy do żadnej rzutni."),
+  ("r9-z3-k1.svg", "<b>Krok 1.</b> Oś obrotu l prostopadła do π₂ przez B, jak na zajęciach 6.12. Na π₂ oś to punkt: l″ ≡ B″. Na π₁ kreska prostopadła do x₁₂. B leży na osi, więc stoi."),
+  ("r9-z3-k2.svg", "<b>Krok 2.</b> Na π₂ kręcisz A″ cyrklem wokół B″, aż A₁″B″ będzie równoległe do x₁₂. Wystarczy łuk. Kąta nie mierzysz, tylko go oznaczasz: ω."),
+  ("r9-z3-k3.svg", "<b>Krok 3.</b> A obraca się w płaszczyźnie ε równoległej do π₂, więc jego głębokość się nie zmienia. A₁′ leży na prostej przez A′ równoległej do x₁₂ (ślad ε′), na odnoszącej z A₁″."),
+  ("r9-z3-k4.svg", "<b>Krok 4.</b> A₁B jest teraz równoległy do π₁, więc A₁′B′ to prawdziwa długość."),
+  ("r9-z3-calosc.svg", "<b>Rozwiązanie.</b>"),
+ ],
+ wynik="|AB| ≈ 64,0 mm (arkusz wydrukowany 1:1). Kontrola trójkątem różnicowym: √(60,4² + 21,2²) = 64,0, gdzie 21,2 mm to różnica głębokości A i B.",
+ analog=dict(
+  tresc="A(0; 14; 22), B(48; 40; 52) w mm: pierwsza liczba wzdłuż osi, druga to odległość od π₂ (prim pod osią), trzecia wysokość (bis nad osią). Wyznacz długość AB obrotem wokół osi prostopadłej do π₂ przez B.",
+  rys="r9-z3a-calosc.svg",
+  odp="|AB| ≈ 62,3 mm. A″B″ = 56,6 mm, różnica głębokości 26 mm, √(56,6² + 26²) = 62,3.",
+ ),
+ metoda="<p>Oś prostopadła do π₂ zmienia tylko bis: punkt kręci się na π₂, a na π₁ jedzie po prostej równoległej do osi x₁₂. Oś pionowa (rozdział 8) działa na odwrót. Obie dają tę samą liczbę. Bierz tę, przy której łuk mieści się na kartce.</p>",
+ bledy=["A₁′ postawiony na głębokości B′ zamiast A′. Obracany punkt zachowuje własną odległość od π₂.",
+        "Długość zmierzona na π₂. A₁″B″ leży poziomo, ale to wciąż rzut; prawdziwa długość jest na π₁.",
+        "Brak opisów l″ ≡ B″, ω, A₁″, A₁′. Za opisy są punkty."],
+)
+
+ZADANIA[4] = dict(
+ tytul="Zadanie 4. Wielkość trójkąta ABC",
+ arkusz="zad/k20-z4.png",
+ sprawdz="Z4: jeden obrót wokół pionowej osi, trójkąt A″B₁″C₁″ na π₂ o bokach ≈ 34, 38 i 57 mm",
+ kroki=[
+  ("r9-z4-k0.svg", "<b>Dane.</b> Trójkąt ABC. Na π₁ punkty A′, B′, C′ leżą na jednej prostej."),
+  ("r9-z4-k1.svg", "<b>Krok 1.</b> Prim trójkąta jest kreską, więc płaszczyzna α trójkąta jest prostopadła do π₁: α′ = A′C′. Na zajęciach 6.12 pierwszy obrót robił właśnie to. Tu dostajesz go w prezencie i zostaje jeden obrót."),
+  ("r9-z4-k2.svg", "<b>Krok 2.</b> Oś obrotu l pionowa przez A: l′ ≡ A′, l″ to pionowa kreska przez A″. A stoi w miejscu."),
+  ("r9-z4-k3.svg", "<b>Krok 3.</b> Na π₁ obracasz α′ wokół A′, aż stanie równolegle do x₁₂. C′ jedzie po łuku do C₁′, B′ po swoim łuku do B₁′. Kąt jest ten sam, więc B₁′ ląduje na A′C₁′ w odległości |A′B′| od A′."),
+  ("r9-z4-k4.svg", "<b>Krok 4.</b> Oś jest pionowa, więc wysokości się nie zmieniają. B₁″ i C₁″ leżą na poziomych przez B″ i C″, na odnoszących z B₁′ i C₁′."),
+  ("r9-z4-k5.svg", "<b>Krok 5.</b> Płaszczyzna trójkąta jest teraz równoległa do π₂. A″B₁″C₁″ to trójkąt w prawdziwej wielkości."),
+  ("r9-z4-calosc.svg", "<b>Rozwiązanie.</b>"),
+ ],
+ wynik="trójkąt A″B₁″C₁″; boki AB ≈ 34,4 mm, BC ≈ 38,2 mm, CA ≈ 56,6 mm, pole ≈ 641 mm² (arkusz 1:1). Boki policzone z przestrzeni i zmierzone na A″B₁″C₁″ zgadzają się co do 0,05 mm.",
+ analog=dict(
+  tresc="A(0; 10; 18), B(30; 28; 48), C(50; 40; 30) w mm, układ jak wyżej. Sprawdź najpierw, czy A′, B′, C′ leżą na jednej prostej, potem wyznacz rzeczywistą wielkość trójkąta.",
+  rys="r9-z4a-calosc.svg",
+  odp="Tak, prim jest kreską. Po obrocie wokół pionowej osi przez A: AB ≈ 46,1 mm, BC ≈ 29,5 mm, CA ≈ 59,5 mm, pole ≈ 665 mm².",
+ ),
+ metoda="<p>Zanim cokolwiek obrócisz, popatrz, czy któryś rzut trójkąta nie jest kreską. Kreska na π₁ to płaszczyzna prostopadła do π₁, kreska na π₂ to płaszczyzna prostopadła do π₂. Wtedy wystarczy jeden obrót. To samo da kład na π₁: z A′, B′, C′ odkładasz prostopadle do α′ wysokości punktów wzięte z bisa i łączysz.</p>",
+ bledy=["B obrócony o inny kąt niż C. Trójkąt wychodzi krzywy. Przy kresce nie kręć B osobno, tylko odłóż |A′B′| cyrklem na A′C₁′.",
+        "Zmiana wysokości B₁″ albo C₁″ przy osi pionowej. Wysokości przenosisz poziomo.",
+        "Dwa obroty jak na zajęciach. Pierwszy jest zbędny, a każdy obrót to szansa na błąd i strata czasu."],
+)
+
+
+def zadanie(n, z):
+    h = [f'<h3 id="r9-z{n}">{z["tytul"]}</h3>']
+    h.append(f'<details><summary>Arkusz</summary><a href="{z["arkusz"]}"><img src="{z["arkusz"]}" alt="arkusz zadanie {n}"></a></details>')
+    h.append('<h4>a) Rozwiązanie krok po kroku</h4>')
+    for plik, podpis in z["kroki"]:
+        kl = "krok calosc" if "calosc" in plik else "krok"
+        h.append(f'<figure class="{kl}"><figcaption>{podpis}</figcaption><img src="rys/{plik}" alt="zadanie {n}: {plik}"></figure>')
+    h.append(f'<div class="wyn"><b>Odpowiedź:</b> {z["wynik"]}</div>')
+    a = z["analog"]
+    h.append(f'<h4>b) Zadanie analogiczne</h4><div class="zad">{a["tresc"]}<details><summary>Odpowiedź</summary>'
+             f'<p>{a["odp"]}</p><img src="rys/{a["rys"]}" alt="zadanie analogiczne {n}"></details></div>')
+    h.append(f'<h4>c) Metoda i typowe błędy</h4>{z["metoda"]}<ul class="bl">' + "".join(f"<li>{b}</li>" for b in z["bledy"]) + "</ul>")
+    return "".join(h)
+
+
+def sekcja():
+    nr = sorted(ZADANIA)
+    h = [f'<section id="r9"><h2>{TYTUL}</h2>']
+    h.append('<p class="spr"><b>Sprawdź swoją pracę:</b> ' + " · ".join(ZADANIA[n]["sprawdz"] for n in nr) + '.</p>')
+    h.append('<p class="intro">' + " · ".join(f'<a href="#r9-z{n}">Zadanie {n}</a>' for n in nr) + '</p>')
+    for n in nr:
+        h.append(zadanie(n, ZADANIA[n]))
+    h.append('<p class="top"><a href="#spis">↑ spis treści</a></p></section>')
+    return "".join(h)

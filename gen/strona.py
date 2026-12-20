@@ -3,6 +3,7 @@
 import re, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from tresc import ROZDZIALY, CSS
+import tresc9
 
 def iframes(html, sid):
     sec = re.search(rf'<section id="{sid}">.*?</section>', html, re.S).group(0)
@@ -31,7 +32,9 @@ def main():
     for sid, r in ROZDZIALY.items():
         nowa = sekcja(sid, r, stare)
         html = re.sub(rf'<section id="{sid}">.*?</section>', lambda m: nowa, html, count=1, flags=re.S)
-    html = re.sub(r'<style>.*?</style>', lambda m: "<style>" + CSS + "</style>", html, count=1, flags=re.S)
+    html = html.replace("</section></main>", "</section>" + tresc9.sekcja() + "</main>", 1)
+    html = html.replace('</a></li></ol></nav>', f'</a></li><li><a href="#r9">{tresc9.TYTUL[3:]}</a></li></ol></nav>', 1)
+    html = re.sub(r'<style>.*?</style>', lambda m: "<style>" + CSS + tresc9.CSS + "</style>", html, count=1, flags=re.S)
     html = html.replace("<p>Tematy, zadania, rysunki, wykład i YouTube w jednym miejscu</p>",
                         "<p>Podręcznik przed kolokwium: problem → teoria → przykład krok po kroku → błędy → zadanie → wideo</p>")
     menu = open(os.path.join(ROOT, "gen", "menu.html")).read()
