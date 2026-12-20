@@ -57,6 +57,29 @@ ZADANIA[4] = dict(
         "Dwa obroty jak na zajęciach. Pierwszy jest zbędny, a każdy obrót to szansa na błąd i strata czasu."],
 )
 
+ZADANIA[2] = dict(
+ tytul="Zadanie 2. Przebicie graniastosłupa ABCD prostą l",
+ arkusz="zad/k20-z2.png",
+ sprawdz="Z2: dwa punkty przebicia, P na ścianie AB i Q na ścianie CD, PQ przerywane na obu rzutach, na π₂ l″ przerywana także od krawędzi A″ do P″",
+ kroki=[
+  ("r9-z2-k0.svg", "<b>Dane.</b> Graniastosłup prosty o podstawie ABCD na π₁ (wysokość 77,5 mm) i prosta l."),
+  ("r9-z2-k1.svg", "<b>Krok 1.</b> Ściany boczne są pionowe, więc z góry każda jest kreską, czyli bokiem A′B′C′D′. Przez l prowadzisz płaszczyznę poziomo rzutującą β′ = l′. Tam, gdzie l′ przecina boki podstawy, masz P′ (na A′B′) i Q′ (na C′D′). Nic więcej nie trzeba konstruować."),
+  ("r9-z2-k2.svg", "<b>Krok 2.</b> Odnoszące w górę na l″ dają P″ i Q″. Kontrola: oba punkty są między podstawami (50,1 i 46,6 mm nad π₁ przy H = 77,5 mm), więc prosta wchodzi i wychodzi ścianami bocznymi, a nie podstawami."),
+  ("r9-z2-k3.svg", "<b>Krok 3. Widoczność.</b> PQ jest w środku bryły, więc przerywany na obu rzutach. Na π₂ ściana AB jest tylna (A′ i B′ najbliżej osi): przed P prosta idzie za graniastosłupem, przerywana od krawędzi nad A″. Za Q wychodzi przednią ścianą CD i jest widoczna. Krawędź nad B″ jest z tyłu, też przerywana. Na π₁ przerywany jest tylko P′Q′."),
+  ("r9-z2-calosc.svg", "<b>Rozwiązanie.</b>"),
+ ],
+ wynik="P na ścianie AB (50,1 mm nad π₁), Q na ścianie CD (46,6 mm nad π₁). Oba punkty policzone leżą dokładnie w płaszczyznach ścian, a odcinek PQ w środku bryły.",
+ analog=dict(
+  tresc="Graniastosłup prosty o podstawie A(20; 20; 0), B(62; 8; 0), C(80; 40; 0), D(36; 58; 0) na π₁, wysokość 70 mm. Prosta l przez punkty (0; 16; 62) i (100; 60; 20). Wyznacz punkty przebicia i widoczność.",
+  rys="r9-z2a-calosc.svg",
+  odp="P na ścianie DA, 52,6 mm nad π₁; Q na ścianie CD, 33,9 mm nad π₁. PQ przerywany, krawędź nad B″ przerywana, reszta prostej widoczna.",
+ ),
+ metoda="<p>Graniastosłup stojący na π₁ to najprostszy przypadek przebicia. Ściany są pionowe, więc punkty przebicia czytasz z rzutu poziomego od razu, bez przekroju. Płaszczyzna pomocnicza β′ = l′ jest tu formalnością, ale opisz ją na arkuszu. Gdyby punkt po odniesieniu wypadł nad górną podstawą, prosta przebija podstawę: wtedy szukasz przebicia z płaszczyzną górnej podstawy na π₂, gdzie jest ona kreską.</p>",
+ bledy=["Szukanie przekroju płaszczyzną pionowo rzutującą α″ = l″. Zadziała, ale przy pionowych ścianach to dwa razy więcej roboty.",
+        "Brak kontroli wysokości po odniesieniu. Punkt nad górną podstawą nie leży na ścianie bocznej.",
+        "Cała prosta poza PQ narysowana ciągłą. Na π₂ kawałek przed tylną ścianą jest za bryłą."],
+)
+
 
 def zadanie(n, z):
     h = [f'<h3 id="r9-z{n}">{z["tytul"]}</h3>']

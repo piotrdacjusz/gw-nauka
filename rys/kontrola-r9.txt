@@ -6,3 +6,11 @@ r9-z4: boki 3D AB, BC, CA = 34.36, 38.22, 56.60 mm; na A″B₁″C₁″ = 34.3
 r9-z4a: A′B′C′ współliniowe? iloczyn wektorowy / (|AB′|·|AC′|) = 0.0000
 r9-z4a: kąt obrotu ω = -31.0°; B₁′, C₁′ na poziomej przez A′: y = 10.000, 10.000 (A: 10.000)
 r9-z4a: boki 3D AB, BC, CA = 46.09, 29.46, 59.53 mm; na A″B₁″C₁″ = 46.09, 29.46, 59.53 mm; pole = 664.7 mm²
+r9-z2: l′ × bok AB: t na l = 0.320, z = 50.1 mm (H = 77.5) → punkt przebicia
+r9-z2: l′ × bok CD: t na l = 0.743, z = 46.6 mm (H = 77.5) → punkt przebicia
+r9-z2: P na ścianie bocznej: odległość od płaszczyzny ściany = 0.00e+00; w środku bryły tuż za P: True
+r9-z2: Q na ścianie bocznej: odległość od płaszczyzny ściany = 1.16e-14; w środku bryły tuż za Q: True
+r9-z2a: l′ × bok CD: t na l = 0.668, z = 33.9 mm (H = 70.0) → punkt przebicia
+r9-z2a: l′ × bok DA: t na l = 0.225, z = 52.6 mm (H = 70.0) → punkt przebicia
+r9-z2a: P na ścianie bocznej: odległość od płaszczyzny ściany = 2.52e-15; w środku bryły tuż za P: True
+r9-z2a: Q na ścianie bocznej: odległość od płaszczyzny ściany = 8.75e-15; w środku bryły tuż za Q: True

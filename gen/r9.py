@@ -142,8 +142,72 @@ def z4_analog():
                    lab=dict(A=((-22, 4), (-24, 0)), B=((-4, -12), (6, -8)), C=((8, 14), (8, 4))))
 
 
+# ---------------- Zadanie 2: przebicie graniastosłupa ABCD prostą l ----------------
+def przebicie(A, B, C, D, H, L1, L2, nazwa, sk, x0, ay, h, lab=None, kroki=True):
+    lab = lab or {}
+    P4 = (A, B, C, D); G4 = [(p[0], p[1], H) for p in P4]
+    sr = (sum(p[0] for p in P4) / 4, sum(p[1] for p in P4) / 4, H / 2)
+    gr = Bryla([(P4[i], P4[(i+1) % 4], G4[i]) for i in range(4)] + [(A, B, C), G4[:3]], sr)
+    nz = "ABCD"
+    hits = []
+    for i in range(4):
+        rr = przec2(xy(P4[i]), xy(P4[(i+1) % 4]), xy(L1), xy(L2))
+        if rr and 0 <= rr[0] <= 1:
+            q = lerp(L1, L2, rr[1]); ok = 0 < q[2] < H
+            kontrola(f"{nazwa}: l′ × bok {nz[i]}{nz[(i+1)%4]}: t na l = {rr[1]:.3f}, z = {q[2]:.1f} mm (H = {H:.1f}) {'→ punkt przebicia' if ok else '→ POZA wysokością'}")
+            if ok: hits.append((nz[i] + nz[(i+1) % 4], rr[1], q))
+    hits.sort(key=lambda p: p[1])
+    assert len(hits) == 2, hits
+    (sP, tP, P), (sQ, tQ, Q) = hits
+    for nm, q in (("P", P), ("Q", Q)):
+        kontrola(f"{nazwa}: {nm} na ścianie bocznej: odległość od płaszczyzny ściany = "
+                 f"{min(abs(Plaszczyzna(P4[i], P4[(i+1)%4], G4[i]).odl(q)) for i in range(4)):.2e}; w środku bryły tuż za {nm}: {gr.wewnatrz(lerp(P, Q, 0.5))}")
+    r = Rys(x0=x0, ay=ay, h=h, sk=sk)
+    KV = 3
+    kr = [(P4[i], P4[(i+1) % 4]) for i in range(4)] + [(G4[i], G4[(i+1) % 4]) for i in range(4)] + [(P4[i], G4[i]) for i in range(4)]
+    for X, Y in kr:
+        r.odc(X, Y, do=KV-1, rz="b"); r.odc(X, Y, krok=KV, zasl=gr.zaslania, rz="b")
+    for i in range(4): r.odc(P4[i], P4[(i+1) % 4], rz="p")
+    r.odc(L1, L2, do=KV-1)
+    for i, n in enumerate(nz):
+        ob, op = lab.get(n, ((-6, 18), (-20, 6)))
+        r.pkt(P4[i], n, ob=ob, op=op, r=2.2)
+    r.nap3("b", L2, (-14, -10), "l″"); r.nap3("p", L2, (-2, 18), "l′")
+    # krok 1: β′ = l′, P′ i Q′ na bokach
+    r.odc(L1, L2, krok=1, rola="kons", rz="p", do=1, gr=4)
+    r.nap3("p", lerp(L1, L2, 0.08), (8, -2), "β′ = l′", krok=1, rola="kons", do=1, rozm=14)
+    for nm, q in (("P", P), ("Q", Q)):
+        r.pkt(q, nm, krok=1, rola="wynik", rz="p", op=lab.get(nm + "p", (6, -8)), r=3.2)
+        r.odn(q, 2)
+        r.pkt(q, nm, krok=2, rola="wynik", rz="b", ob=lab.get(nm + "b", (4, -10)), r=3.2)
+    # krok 3: widoczność
+    r.odc(L1, L2, krok=KV, rola="wynik", zasl=gr.zaslania)
+    if kroki:
+        for k in range(KV + 1): r.render(k, f"{nazwa}-k{k}.svg")
+    r.render(99, f"{nazwa}-calosc.svg")
+    return sP, sQ, P, Q
+
+
+def z2():
+    t = T(3507, 1241)
+    A, B, C, D = t(1536, 3507, 2675), t(2759, 3507, 3044), t(3415, 3507, 2313), t(1988, 3507, 1754)
+    H = (5338 - 3507) * MM
+    zb = lambda xu: 4756 + (xu - 1215) * (4523 - 4756) / (4042 - 1215)
+    yp = lambda xu: 1753 + (xu - 3626) * (3316 - 1753) / (1241 - 3626)
+    L1, L2 = t(1241, zb(1241), yp(1241)), t(3626, zb(3626), yp(3626))
+    return przebicie(A, B, C, D, H, L1, L2, "r9-z2", sk=3.2, x0=16, ay=270, h=530,
+                     lab=dict(A=((-18, 18), (-20, 6)), D=((-4, 18), (-6, 20)), B=((4, 18), (6, -6)), C=((4, 18), (8, 12))))
+
+
+def z2_analog():
+    A, B, C, D = (20, 20, 0), (62, 8, 0), (80, 40, 0), (36, 58, 0)
+    L1, L2 = (0, 16, 62), (100, 60, 20)
+    return przebicie(A, B, C, D, 70, L1, L2, "r9-z2a", sk=3.3, x0=10, ay=260, h=500, kroki=False,
+                     lab=dict(A=((-18, 18), (-6, -8)), B=((4, 18), (6, -6)), C=((4, 18), (8, 6)), D=((-4, 18), (-24, 6)), Qp=(-24, -8)))
+
+
 if __name__ == "__main__":
     import sys
-    co = sys.argv[1:] or ["z3", "z4"]
+    co = sys.argv[1:] or ["z3", "z4", "z2"]
     for f in co: globals()[f](); globals()[f + "_analog"]()
     zapisz_kontrole("kontrola-r9.txt")
