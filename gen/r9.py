@@ -206,8 +206,149 @@ def z2_analog():
                      lab=dict(A=((-18, 18), (-6, -8)), B=((4, 18), (6, -6)), C=((4, 18), (8, 6)), D=((-4, 18), (-24, 6)), Qp=(-24, -8)))
 
 
+# ---------------- Zadanie 1: przenikanie graniastosłupa sześciokątnego z trójkątnym (krawędzie ∥ x₁₂) ----------------
+def przenikanie(HEX, H, TRI, xa, xb, nazwa, sk, x0, ay, h, lab=None, kroki=True):
+    """HEX: [(nazwa, (x, y))] podstawa na π₁; TRI: [(nazwa, (y, z))] przekrój graniastosłupa poziomego od x = xa do xb"""
+    lab = lab or {}
+    n6 = len(HEX); hv = [(nm, (p[0], p[1], 0)) for nm, p in HEX]
+    hg = [(nm, (p[0], p[1], H)) for nm, p in HEX]
+    sr_h = (sum(p[1][0] for p in hv) / n6, sum(p[1][1] for p in hv) / n6, H / 2)
+    bh = Bryla([(hv[i][1], hv[(i+1) % n6][1], hg[i][1]) for i in range(n6)] + [(hv[0][1], hv[1][1], hv[2][1]), (hg[0][1], hg[1][1], hg[2][1])], sr_h)
+    T0 = [(nm, (xa, y, z)) for nm, (y, z) in TRI]; T1 = [(nm, (xb, y, z)) for nm, (y, z) in TRI]
+    sr_t = ((xa + xb) / 2, sum(p[1][0] for p in TRI) / 3, sum(p[1][1] for p in TRI) / 3)
+    bt = Bryla([(T0[i][1], T0[(i+1) % 3][1], T1[i][1]) for i in range(3)] + [tuple(p[1] for p in T0), tuple(p[1] for p in T1)], sr_t)
+    sh = [HEX[i][0] + HEX[(i+1) % n6][0] for i in range(n6)]           # ściany sześciokąta
+    st = [TRI[i][0] + TRI[(i+1) % 3][0] for i in range(3)]             # ściany trójkątnego
+    pkt = []   # (opis, ściany_hex, ściany_tri, punkt, krok)
+    # 1) krawędzie poziome trójkątnego × ściany pionowe (z π₁)
+    for i, (nm, (y, z)) in enumerate(TRI):
+        P0, P1 = (xa, y, z), (xb, y, z)
+        traf = []
+        for j in range(n6):
+            rr = przec2(xy(P0), xy(P1), xy(hv[j][1]), xy(hv[(j+1) % n6][1]))
+            if rr and 0 <= rr[0] <= 1 and 0 <= rr[1] <= 1 and 0 < z < H:
+                traf.append(sh[j]); pkt.append((f"krawędź {nm} × ściana {sh[j]}", {sh[j]}, {st[i], st[i-1]}, lerp(P0, P1, rr[0]), 1, i))
+        kontrola(f"{nazwa}: krawędź {nm} (y = {y:.1f}, z = {z:.1f}) przecina ściany: {traf or 'żadnej — omija graniastosłup'}")
+    # 2) krawędzie pionowe sześciokąta × ściany trójkątnego (prosta pomocnicza w ścianie)
+    pom = []
+    for j, (nm, V) in enumerate(hv):
+        if not xa < V[0] < xb: continue
+        zs = []
+        for i in range(3):
+            (ya, za), (yb, zb_) = TRI[i][1], TRI[(i+1) % 3][1]
+            if min(ya, yb) - 1e-9 <= V[1] <= max(ya, yb) + 1e-9 and abs(yb - ya) > 1e-9:
+                t = (V[1] - ya) / (yb - ya); zs.append((st[i], za + t * (zb_ - za), i))
+        kontrola(f"{nazwa}: krawędź pionowa {nm} (y = {V[1]:.1f}): {'przebija ściany ' + ', '.join(f'{f} na z = {z:.1f}' for f, z, _ in zs) if zs else 'omija graniastosłup trójkątny'}")
+        for f, z, i in zs:
+            q = (V[0], V[1], z)
+            assert 0 < z < H and abs(bt.hs[0][0][0]) < 1e-9
+            pozioma = abs(TRI[i][1][1] - TRI[(i+1) % 3][1][1]) < 1e-9
+            pkt.append((f"krawędź {nm} × ściana {f}", {sh[j - 1], sh[j]}, {f}, q, 3 if pozioma else 4, 0))
+            if not pozioma:
+                # prosta pomocnicza w ścianie f: z końca krawędzi P (bliższy koniec) przez V′ do krawędzi Q
+                for a, b in ((i, (i+1) % 3), ((i+1) % 3, i)):
+                    (yP, zP), (yQ, zQ) = TRI[a][1], TRI[b][1]
+                    xe = xa if V[0] < (xa + xb) / 2 else xb
+                    t = (V[1] - yP) / (yQ - yP)
+                    if t <= 1e-6: continue
+                    xq = xe + (V[0] - xe) / t
+                    if xa <= xq <= xb:
+                        S0, S1 = (xe, yP, zP), (xq, yQ, zQ)
+                        zz = zP + (zQ - zP) * t
+                        kontrola(f"{nazwa}:   prosta pomocnicza w ścianie {f}: od końca krawędzi {TRI[a][0]} przez {nm}′ do krawędzi {TRI[b][0]} (x = {xq:.1f}); wysokość na {nm}: {zz:.2f} (z przekroju {z:.2f})")
+                        assert abs(zz - z) < 1e-6
+                        pom.append((S0, S1, q, 4 if TRI[i][1][1] < 1e9 else 4)); break
+    # połączenia: wspólna ściana obu brył
+    lacz = [(i, j) for i in range(len(pkt)) for j in range(i + 1, len(pkt)) if pkt[i][1] & pkt[j][1] and pkt[i][2] & pkt[j][2]]
+    stop = {}
+    for i, j in lacz: stop[i] = stop.get(i, 0) + 1; stop[j] = stop.get(j, 0) + 1
+    kontrola(f"{nazwa}: punktów {len(pkt)}, odcinków {len(lacz)}, stopnie: {sorted(set(stop.values()))} (2 = łamana zamknięta)")
+    assert set(stop.values()) == {2} and len(lacz) == len(pkt)
+    # obejście pętli
+    sas = {i: [] for i in range(len(pkt))}
+    for i, j in lacz: sas[i].append(j); sas[j].append(i)
+    start = min(range(len(pkt)), key=lambda i: (pkt[i][3][0], -pkt[i][3][2]))
+    petla = [start]; prev = None
+    while True:
+        nx = [k for k in sas[petla[-1]] if k != prev][0] if prev is not None else sas[start][0]
+        if nx == start: break
+        prev = petla[-1]; petla.append(nx)
+    kontrola(f"{nazwa}: jedna pętla przez wszystkie punkty: {len(petla) == len(pkt)}")
+    # numeracja wg kroku konstrukcji, potem x
+    kol = sorted(range(len(pkt)), key=lambda i: (pkt[i][4], pkt[i][5], pkt[i][3][0], -pkt[i][3][2]))
+    num = {i: k + 1 for k, i in enumerate(kol)}
+    for i in kol: kontrola(f"{nazwa}:   {num[i]:>2}: {pkt[i][0]:<28} ({', '.join(f'{v:.1f}' for v in pkt[i][3])})")
+    kontrola(f"{nazwa}: kolejność na linii przenikania: {'-'.join(str(num[i]) for i in petla)}-{num[petla[0]]}")
+    # ---- rysunek ----
+    r = Rys(x0=x0, ay=ay, h=h, sk=sk)
+    KV = 7
+    zas = lambda w, q: bh.zaslania(w, q) or bt.zaslania(w, q)
+    KH = [(hv[i][1], hv[(i+1) % n6][1]) for i in range(n6)] + [(hg[i][1], hg[(i+1) % n6][1]) for i in range(n6)] + [(hv[i][1], hg[i][1]) for i in range(n6)]
+    KT = [(T0[i][1], T1[i][1]) for i in range(3)] + [(T0[i][1], T0[(i+1) % 3][1]) for i in range(3)] + [(T1[i][1], T1[(i+1) % 3][1]) for i in range(3)]
+    for X, Y in KH:
+        r.odc(X, Y, do=KV-1); r.odc(X, Y, krok=KV, zasl=zas, pomin=bt.wewnatrz)
+    for X, Y in KT:
+        r.odc(X, Y, do=KV-1); r.odc(X, Y, krok=KV, zasl=zas, pomin=bh.wewnatrz)
+    for nm, q in hv:
+        ob, op = lab.get(nm, ((-6, 18), (6, -6)))
+        wsp = [m for m, p in hv if m != nm and abs(p[0] - q[0]) < 1e-6]    # te same bisy (A″ ≡ E″)
+        r.pkt(q, nm, ob=ob, op=op, r=2.0, rz="p" if wsp else "pb")
+        if wsp and nm < wsp[0]:
+            x, y = r.b(q)
+            r.nap((x, y + 34), f"{nm}″≡{wsp[0]}″", anchor="middle", rozm=14)
+            r.raw(lambda rys, kol, q=q: '<circle cx="%.1f" cy="%.1f" r="2" fill="%s"/>' % (*rys.b(q), kol), rola="dane")
+    for koniec, suf, dom in ((T0, "", (-18, -6)), (T1, "₁", (4, -6))):
+        for nm, q in koniec:
+            ob, op = lab.get(nm + suf, (dom, dom))
+            wsp = [m for m, p in koniec if m != nm and abs(p[2] - q[2]) < 1e-9]   # te same bisy (K″ ≡ M″)
+            r.pkt(q, nm + suf, ob=ob, op=op, r=2.0, rz="p" if wsp else "pb")
+            if wsp and nm < wsp[0]:
+                x, y = r.b(q)
+                txt = f"{nm}″ ≡ {wsp[0]}″" if not suf else f"{nm}₁″ ≡ {wsp[0]}₁″"
+                r.nap((x + ob[0], y + ob[1]), txt, anchor="end" if not suf else "start", rozm=14)
+                r.raw(lambda rys, kol, q=q: '<circle cx="%.1f" cy="%.1f" r="2" fill="%s"/>' % (*rys.b(q), kol), rola="dane")
+    # krok 1–2: krawędzie poziome; 3: krawędzie pionowe na ścianie poziomej; 4: krawędzie pionowe na ścianach skośnych
+    for i in kol:
+        _, _, _, q, k, _ = pkt[i]; n = str(num[i])
+        ob, op = lab.get(n, ((4, -6), (4, 16)))
+        if k == 1:
+            r.pkt(q, n, krok=1, rola="kons", rz="p", op=op, r=2.4); r.odn(q, 2); r.pkt(q, n, krok=2, rola="kons", rz="b", ob=ob, r=2.4)
+        else:
+            r.odn(q, k); r.pkt(q, n, krok=k, rola="kons", rz="b", ob=ob, r=2.4)
+    for S0, S1, q, k in pom:
+        r.odc(S0, S1, krok=k, rola="kons", rz="pb", gr=1.6)
+    # krok 5: łączenie (π₂), krok 6: to samo na π₁ leży na bokach sześciokąta
+    for i, j in lacz:
+        r.odc(pkt[i][3], pkt[j][3], krok=5, rola="kons", rz="b", do=6)
+        r.odc(pkt[i][3], pkt[j][3], krok=6, rola="kons", rz="p", do=6, gr=3)
+    for i, j in lacz:
+        r.odc(pkt[i][3], pkt[j][3], krok=KV, rola="wynik", zasl=zas, gr=3)
+    if kroki:
+        for k in range(KV + 1): r.render(k, f"{nazwa}-k{k}.svg")
+    r.render(99, f"{nazwa}-calosc.svg")
+    return pkt, lacz, petla, num
+
+
+def z1():
+    t = T(3156, 1220)
+    def h(xu, yp): p = t(xu, 3156, yp); return (p[0], p[1])
+    HEX = [("A", h(2127, 2621)), ("B", h(2832, 2621)), ("C", h(3184, 2010)), ("D", h(2832, 1400)), ("E", h(2127, 1400)), ("F", h(1775, 2010))]
+    def tr(zb, yp): p = t(1220, zb, yp); return (p[1], p[2])
+    TRI = [("K", tr(3574, 2427)), ("L", tr(4810, 1833)), ("M", tr(3574, 1191))]
+    return przenikanie(HEX, (5281 - 3156) * MM, TRI, 0, (3739 - 1220) * MM, "r9-z1", sk=3.2, x0=12, ay=300, h=590,
+                       lab=dict(A=((-6, 18), (-14, -6)), E=((-6, 18), (-14, 18)), D=((-6, 18), (4, 18)), F=((-24, 18), (-22, 4)), C=((4, 18), (6, 4)),
+                                K=((-4, 18), (-18, -4)), M=((-4, 18), (-20, -6)), L=((-18, -4), (-18, -4)),
+                                **{"K₁": ((4, 18), (4, -6)), "1": ((-8, 18), (4, 16)), "2": ((-8, 18), (4, 16))}))
+
+
+def z1_analog():
+    HEX = [("A", (30, 24)), ("B", (60, 24)), ("C", (75, 50)), ("D", (60, 76)), ("E", (30, 76)), ("F", (15, 50))]
+    TRI = [("K", (34, 50)), ("L", (62, 78)), ("M", (84, 30))]
+    return przenikanie(HEX, 90, TRI, 0, 92, "r9-z1a", sk=3.4, x0=20, ay=318, h=630, kroki=False)
+
+
 if __name__ == "__main__":
     import sys
-    co = sys.argv[1:] or ["z3", "z4", "z2"]
+    co = sys.argv[1:] or ["z3", "z4", "z2", "z1"]
     for f in co: globals()[f](); globals()[f + "_analog"]()
     zapisz_kontrole("kontrola-r9.txt")

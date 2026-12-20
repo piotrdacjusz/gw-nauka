@@ -80,6 +80,34 @@ ZADANIA[2] = dict(
         "Cała prosta poza PQ narysowana ciągłą. Na π₂ kawałek przed tylną ścianą jest za bryłą."],
 )
 
+ZADANIA[1] = dict(
+ tytul="Zadanie 1. Przenikanie graniastosłupa sześciokątnego z trójkątnym",
+ arkusz="zad/k20-z1.png",
+ sprawdz="Z1: 12 punktów i jedna zamknięta łamana, bo krawędź MM₁ omija sześciokątny; na π₁ linia leży na bokach sześciokąta, na π₂ ciągłe są tylko 3-10-11-4 i odcinki na kresce K″M″",
+ kroki=[
+  ("r9-z1-k0.svg", "<b>Dane.</b> Graniastosłup sześciokątny prosty (podstawa ABCDEF na π₁, wysokość 90 mm) i graniastosłup trójkątny leżący poziomo: krawędzie KK₁, LL₁, MM₁ są równoległe do x₁₂. K i M są na tej samej wysokości, dlatego K″ ≡ M″."),
+  ("r9-z1-k1.svg", "<b>Krok 1.</b> Ściany sześciokątnego są pionowe, więc na π₁ każda jest bokiem sześciokąta. K′K₁′ przecina boki F′A′ i B′C′: punkty 1′ i 2′. L′L₁′ przecina E′F′ i C′D′: 3′ i 4′. M′M₁′ biegnie przed sześciokątem i go omija. Już teraz wiesz, że wyjdzie jedna zamknięta łamana, a nie dwie."),
+  ("r9-z1-k2.svg", "<b>Krok 2.</b> Odnoszące w górę: 1″ i 2″ na K″K₁″, 3″ i 4″ na L″L₁″."),
+  ("r9-z1-k3.svg", "<b>Krok 3.</b> Teraz krawędzie pionowe sześciokątnego, na π₁ każda jest punktem. A′ i B′ leżą za K′K₁′, więc ich krawędzie mijają trójkątny. F′, C′, E′, D′ leżą w pasie między K′K₁′ a M′M₁′, więc każda z tych krawędzi przebija dwie ściany. Dolna ściana KMM₁K₁ jest pozioma i na π₂ jest kreską K″M″. Punkty 5″–8″ odczytujesz na niej od razu."),
+  ("r9-z1-k4.svg", "<b>Krok 4.</b> Ściany KL i LM są skośne, więc górnych punktów nie odczytasz wprost. Prowadzisz w ścianie prostą pomocniczą: na π₁ z K′ przez F′ do L′L₁′, odnosisz jej koniec na L″L₁″ i łączysz z K″. Ta prosta przecina krawędź nad F″ w 9″. Tak samo C (z K₁′) daje 12″, a w ścianie LM proste z L′ przez E′ i z L₁′ przez D′ do M′M₁′ dają 10″ i 11″."),
+  ("r9-z1-k5.svg", "<b>Krok 5.</b> Łączysz punkty, które leżą na tej samej ścianie obu brył: 9-1-5-6-7-8-2-12-4-11-10-3-9. Odcinki 5-6, 6-7 i 7-8 leżą na kresce dolnej ściany."),
+  ("r9-z1-k6.svg", "<b>Krok 6.</b> Na π₁ cała linia przenikania leży na bokach sześciokąta F′A′, E′F′, D′E′, C′D′ i B′C′, bo jego ściany są pionowe. Tu nic nie konstruujesz."),
+  ("r9-z1-k7.svg", "<b>Krok 7. Widoczność na π₂.</b> Odcinek jest widoczny tylko wtedy, gdy leży na ścianie widocznej w obu bryłach. Do przodu patrzą ściany EF, DE, CD sześciokątnego i LM trójkątnego, do tyłu FA, BC i KL. Stąd 3-10, 10-11 i 11-4 ciągłe, a 9-1, 9-3, 12-2 i 12-4 przerywane. Krawędź nad F″ jest przerywana od 9″ do wysokości L″, bo zasłania ją trójkątny. Fragmentów krawędzi w środku drugiej bryły nie rysujesz."),
+  ("r9-z1-calosc.svg", "<b>Rozwiązanie.</b>"),
+ ],
+ wynik="jedna zamknięta łamana z 12 punktów: 9-1-5-6-7-8-2-12-4-11-10-3-9. Wysokości nad π₁: 1, 2 i 5–8 na 17,7 mm, 3 i 4 na 70,0 mm, 9 i 12 na 54,4 mm, 10 i 11 na 34,7 mm. Policzone osobno: każdy odcinek leży na wspólnej ścianie obu brył, każdy punkt ma dokładnie dwóch sąsiadów.",
+ analog=dict(
+  tresc="Graniastosłup sześciokątny prosty: A(30; 24), B(60; 24), C(75; 50), D(60; 76), E(30; 76), F(15; 50) na π₁, wysokość 90 mm. Graniastosłup trójkątny o krawędziach równoległych do x₁₂ od x = 0 do x = 92, przekrój: K(y 34; z 50), L(y 62; z 78), M(y 84; z 30). Wyznacz linię przenikania i widoczność. Uwaga: tu żadna ściana trójkątnego nie jest pozioma.",
+  rys="r9-z1a-calosc.svg",
+  odp="Znowu 12 punktów i jedna łamana, bo MM₁ omija sześciokątny. Kolejność: 5-1-6-8-10-12-2-11-4-9-7-3-5. Każda krawędź F, E, D, C przebija dwie skośne ściany, więc prostych pomocniczych jest osiem.",
+ ),
+ metoda="<p>Zaczynasz od rzutu, na którym jedna bryła jest „płaska”: ściany graniastosłupa stojącego na π₁ to boki podstawy, więc punkty krawędzi poziomych masz z π₁ od ręki. Zostają krawędzie pionowe: każda, która wypada w pasie między krawędziami trójkątnego, przebija dwie jego ściany. Gdy ściana jest skośna, wysokość dostajesz prostą pomocniczą w tej ścianie. Szybciej bywa dorysować rzut boczny, w którym trójkątny jest trójkątem, a krawędzie pionowe przecinasz z nim wprost. Wybierz jedną metodę i trzymaj się jej.</p>",
+ bledy=["Pominięcie krawędzi pionowych F, C, E, D. Bez nich łamana się nie zamyka.",
+        "Łączenie punktów na skróty, np. 1 z 3. Odcinek biegnie po ścianie, więc oba końce muszą leżeć na tej samej ścianie obu brył.",
+        "Prosta pomocnicza poprowadzona prostopadle do x₁₂. Na π₂ pokrywa się wtedy z krawędzią i nic nie daje.",
+        "Szukanie punktów na M′M₁′. Ta krawędź omija sześciokątny i dlatego jest jedna łamana, nie dwie."],
+)
+
 
 def zadanie(n, z):
     h = [f'<h3 id="r9-z{n}">{z["tytul"]}</h3>']

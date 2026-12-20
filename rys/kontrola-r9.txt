@@ -14,3 +14,63 @@ r9-z2a: l′ × bok CD: t na l = 0.668, z = 33.9 mm (H = 70.0) → punkt przebic
 r9-z2a: l′ × bok DA: t na l = 0.225, z = 52.6 mm (H = 70.0) → punkt przebicia
 r9-z2a: P na ścianie bocznej: odległość od płaszczyzny ściany = 2.52e-15; w środku bryły tuż za P: True
 r9-z2a: Q na ścianie bocznej: odległość od płaszczyzny ściany = 8.75e-15; w środku bryły tuż za Q: True
+r9-z1: krawędź K (y = 30.9, z = 17.7) przecina ściany: ['BC', 'FA']
+r9-z1: krawędź L (y = 56.0, z = 70.0) przecina ściany: ['CD', 'EF']
+r9-z1: krawędź M (y = 83.2, z = 17.7) przecina ściany: żadnej — omija graniastosłup
+r9-z1: krawędź pionowa A (y = 22.6): omija graniastosłup trójkątny
+r9-z1: krawędź pionowa B (y = 22.6): omija graniastosłup trójkątny
+r9-z1: krawędź pionowa C (y = 48.5): przebija ściany KL na z = 54.4, MK na z = 17.7
+r9-z1:   prosta pomocnicza w ścianie KL: od końca krawędzi K przez C′ do krawędzi L (x = 73.2); wysokość na C: 54.43 (z przekroju 54.43)
+r9-z1: krawędź pionowa D (y = 74.3): przebija ściany LM na z = 34.7, MK na z = 17.7
+r9-z1:   prosta pomocnicza w ścianie LM: od końca krawędzi L przez D′ do krawędzi M (x = 49.7); wysokość na D: 34.73 (z przekroju 34.73)
+r9-z1: krawędź pionowa E (y = 74.3): przebija ściany LM na z = 34.7, MK na z = 17.7
+r9-z1:   prosta pomocnicza w ścianie LM: od końca krawędzi L przez E′ do krawędzi M (x = 56.9); wysokość na E: 34.73 (z przekroju 34.73)
+r9-z1: krawędź pionowa F (y = 48.5): przebija ściany KL na z = 54.4, MK na z = 17.7
+r9-z1:   prosta pomocnicza w ścianie KL: od końca krawędzi K przez F′ do krawędzi L (x = 33.5); wysokość na F: 54.43 (z przekroju 54.43)
+r9-z1: punktów 12, odcinków 12, stopnie: [2] (2 = łamana zamknięta)
+r9-z1: jedna pętla przez wszystkie punkty: True
+r9-z1:    1: krawędź K × ściana FA        (33.7, 30.9, 17.7)
+r9-z1:    2: krawędź K × ściana BC        (73.0, 30.9, 17.7)
+r9-z1:    3: krawędź L × ściana EF        (27.8, 56.0, 70.0)
+r9-z1:    4: krawędź L × ściana CD        (78.8, 56.0, 70.0)
+r9-z1:    5: krawędź F × ściana MK        (23.5, 48.5, 17.7)
+r9-z1:    6: krawędź E × ściana MK        (38.4, 74.3, 17.7)
+r9-z1:    7: krawędź D × ściana MK        (68.2, 74.3, 17.7)
+r9-z1:    8: krawędź C × ściana MK        (83.1, 48.5, 17.7)
+r9-z1:    9: krawędź F × ściana KL        (23.5, 48.5, 54.4)
+r9-z1:   10: krawędź E × ściana LM        (38.4, 74.3, 34.7)
+r9-z1:   11: krawędź D × ściana LM        (68.2, 74.3, 34.7)
+r9-z1:   12: krawędź C × ściana KL        (83.1, 48.5, 54.4)
+r9-z1: kolejność na linii przenikania: 9-1-5-6-7-8-2-12-4-11-10-3-9
+r9-z1a: krawędź K (y = 34.0, z = 50.0) przecina ściany: ['BC', 'FA']
+r9-z1a: krawędź L (y = 62.0, z = 78.0) przecina ściany: ['CD', 'EF']
+r9-z1a: krawędź M (y = 84.0, z = 30.0) przecina ściany: żadnej — omija graniastosłup
+r9-z1a: krawędź pionowa A (y = 24.0): omija graniastosłup trójkątny
+r9-z1a: krawędź pionowa B (y = 24.0): omija graniastosłup trójkątny
+r9-z1a: krawędź pionowa C (y = 50.0): przebija ściany KL na z = 66.0, MK na z = 43.6
+r9-z1a:   prosta pomocnicza w ścianie KL: od końca krawędzi K przez C′ do krawędzi L (x = 62.2); wysokość na C: 66.00 (z przekroju 66.00)
+r9-z1a:   prosta pomocnicza w ścianie MK: od końca krawędzi M przez C′ do krawędzi K (x = 67.0); wysokość na C: 43.60 (z przekroju 43.60)
+r9-z1a: krawędź pionowa D (y = 76.0): przebija ściany LM na z = 47.5, MK na z = 33.2
+r9-z1a:   prosta pomocnicza w ścianie LM: od końca krawędzi L przez D′ do krawędzi M (x = 41.7); wysokość na D: 47.45 (z przekroju 47.45)
+r9-z1a:   prosta pomocnicza w ścianie MK: od końca krawędzi K przez D′ do krawędzi M (x = 53.9); wysokość na D: 33.20 (z przekroju 33.20)
+r9-z1a: krawędź pionowa E (y = 76.0): przebija ściany LM na z = 47.5, MK na z = 33.2
+r9-z1a:   prosta pomocnicza w ścianie LM: od końca krawędzi L przez E′ do krawędzi M (x = 47.1); wysokość na E: 47.45 (z przekroju 47.45)
+r9-z1a:   prosta pomocnicza w ścianie MK: od końca krawędzi K przez E′ do krawędzi M (x = 35.7); wysokość na E: 33.20 (z przekroju 33.20)
+r9-z1a: krawędź pionowa F (y = 50.0): przebija ściany KL na z = 66.0, MK na z = 43.6
+r9-z1a:   prosta pomocnicza w ścianie KL: od końca krawędzi K przez F′ do krawędzi L (x = 26.2); wysokość na F: 66.00 (z przekroju 66.00)
+r9-z1a:   prosta pomocnicza w ścianie MK: od końca krawędzi M przez F′ do krawędzi K (x = 22.1); wysokość na F: 43.60 (z przekroju 43.60)
+r9-z1a: punktów 12, odcinków 12, stopnie: [2] (2 = łamana zamknięta)
+r9-z1a: jedna pętla przez wszystkie punkty: True
+r9-z1a:    1: krawędź K × ściana FA        (24.2, 34.0, 50.0)
+r9-z1a:    2: krawędź K × ściana BC        (65.8, 34.0, 50.0)
+r9-z1a:    3: krawędź L × ściana EF        (21.9, 62.0, 78.0)
+r9-z1a:    4: krawędź L × ściana CD        (68.1, 62.0, 78.0)
+r9-z1a:    5: krawędź F × ściana KL        (15.0, 50.0, 66.0)
+r9-z1a:    6: krawędź F × ściana MK        (15.0, 50.0, 43.6)
+r9-z1a:    7: krawędź E × ściana LM        (30.0, 76.0, 47.5)
+r9-z1a:    8: krawędź E × ściana MK        (30.0, 76.0, 33.2)
+r9-z1a:    9: krawędź D × ściana LM        (60.0, 76.0, 47.5)
+r9-z1a:   10: krawędź D × ściana MK        (60.0, 76.0, 33.2)
+r9-z1a:   11: krawędź C × ściana KL        (75.0, 50.0, 66.0)
+r9-z1a:   12: krawędź C × ściana MK        (75.0, 50.0, 43.6)
+r9-z1a: kolejność na linii przenikania: 5-1-6-8-10-12-2-11-4-9-7-3-5
